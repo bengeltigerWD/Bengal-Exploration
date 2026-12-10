@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>Bengal Exploration - Explore the world of knowledge</title>
+    <meta name="description" content="Explore the world of knowledge with Bengal Exploration. Search anything you desire!">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Favicon & Apple Icon -->
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <link rel="apple-touch-icon" href="logo.jpg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bengal">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J1GZTW5FHG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-J1GZTW5FHG');
+    </script>
+    <script async src="https://cse.google.com/cse.js?cx=725c16fd5627c4a8e"></script>
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
+
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #000000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* Top bar - Install button always visible */
+        .top-bar {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 10px 20px;
+            box-sizing: border-box;
+        }
+
+        .btn {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            font-family: 'Times New Roman', serif;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #ff80ab;
+            transform: scale(1.05);
+        }
+
+        #installBtn {
+            display: inline-block !important;
+        }
+
+        .search-container {
+            margin-top: 30px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .gcse-search {
+            width: 100%;
+        }
+
+        .large-logo {
+            margin: 20px 0;
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+        }
+
+        /* Feedback */
+        .feedback {
+            margin: 10px 0;
+            padding: 10px 15px;
+            border: 2px solid #ff4081;
+            border-radius: 5px;
+            background-color: #222;
+            color: #ff4081;
+            font-size: 1rem;
+            display: inline-block;
+        }
+
+        .feedback a {
+            color: #ff4081;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .feedback a:hover {
+            text-decoration: underline;
+        }
+
+        /* Trending */
+        .trending {
+            margin-top: 20px;
+            font-size: 1rem;
+            text-align: left;
+            width: 90%;
+            max-width: 600px;
+            border: 1px solid #ff4081;
+            border-radius: 5px;
+            background-color: #222;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .trending h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #ff4081;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .trending .date-badge {
+            font-size: 0.75rem;
+            color: #aaa;
+            font-weight: normal;
+            background: #333;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .trending .item {
+            margin: 5px 0;
+            padding: 10px;
+            border: 1px solid #ff4081;
+            border-radius: 5px;
+            background-color: #333;
+            font-size: 0.9rem;
+        }
+
+        .trending .item a {
+            color: #ff4081;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .trending .item p {
+            color: #aaa;
+            margin: 2px 0;
+        }
+
+        .trending a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            width: 100%;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 18px 10px;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+            margin-top: 30px;
+            box-sizing: border-box;
+        }
+
+        footer .footer-info {
+            font-size: 0.82rem;
+            color: #bbb;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        footer .footer-info a {
+            color: #ff4081;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(255, 64, 129, 0.4);
+        }
+
+        footer .footer-info a:hover {
+            border-bottom-color: #ff4081;
+        }
+
+        footer .footer-info strong {
+            color: #fff;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        /* CSE autocomplete fix */
+        .gsc-completion-container {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            border: 1px solid #888 !important;
+            z-index: 9999 !important;
+        }
+        .gsc-completion-title { color: #000000 !important; }
+        .gsc-completion-selected {
+            background-color: #ff4081 !important;
+            color: #ffffff !important;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: rgba(255, 64, 129, 0.95);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            z-index: 10000;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 90%;
+            text-align: center;
+            font-family: 'Times New Roman', serif;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { background: rgba(0, 200, 100, 0.95); }
+
+        @media (max-width: 600px) {
+            .btn {
+                font-size: 0.78rem;
+                padding: 6px 10px;
+            }
+            .large-logo { width: 100%; }
+            .trending { font-size: 0.9rem; }
+            .footer-links { flex-direction: row; gap: 8px; }
+            .top-bar { padding: 8px 10px; gap: 6px; }
+            .search-container { margin-top: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top bar with ALWAYS VISIBLE install button -->
+    <div class="top-bar">
+        <button class="btn" id="installBtn" onclick="promptInstall()">⬇ Install App</button>
+    </div>
+
+    <!-- Feedback -->
+    <div class="feedback">
+        <a href="https://www.facebook.com/aac.bd.1/posts/pfbid0iRdBatXtU3kPdTyxuEcQ8b1Q2atN3DQvyKQK2iLhhBonazc4gLZECgus9VYHYizVl?comment_id=8072294012882345" target="_blank">
+            Share your feedback about our site
+        </a>
+    </div>
+
+    <!-- Search Container -->
+    <div class="search-container">
+        <img src="image_2024-10-06_055343979.png" alt="Large Logo" class="large-logo">
+        <h2>Search Anything</h2>
+        <div class="gcse-search" data-enableAutoComplete="true"></div>
+    </div>
+
+    <!-- Trending searches -->
+    <div class="trending">
+        <h3>
+            <span>🔥 Today's Most Searched</span>
+            <span class="date-badge" id="trendDate">--</span>
+        </h3>
+        <div id="trendingList"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-info">
+            © 2027 <a href="https://bengeltigerwd.github.io/AL-HIDAYA-WEB-STUDIO-BD/" target="_blank">Al Hidaya Web Studio</a> | Version 2.00
+            <br>
+            Developer: <strong>Ajmir Ahmed</strong>
+        </div>
+        <div class="footer-links">
+            <a href="about.html" class="btn">About Us</a>
+            <a href="https://bengeltigerwd.github.io/AL-HIDAYA-WEB-STUDIO-BD/" class="btn">Our Official Site</a>
+            <a href="contact.html" class="btn">Contact Us</a>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Statcounter -->
+    <script type="text/javascript">
+        var sc_project=13043713;
+        var sc_invisible=1;
+        var sc_security="0c6d8061";
+    </script>
+    <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+    <noscript><div class="statcounter"><a title="Web Analytics Made Easy" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13043713/0/0c6d8061/1/" alt="Web Analytics" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+
+    <script>
+        // ============================================
+        // DAILY ROTATING TRENDING TOPICS
+        // ============================================
+        const ALL_TRENDING_TOPICS = [
+            { q: "বাংলাদেশের অর্থনৈতিক উন্নয়নের চ্যালেঞ্জ এবং সম্ভাবনা", desc: "বাংলাদেশের বর্তমান অর্থনৈতিক অবস্থা ও তার উন্নয়নের সম্ভাবনা।" },
+            { q: "বাংলাদেশের নতুন নির্বাচন ব্যবস্থা", desc: "নতুন নির্বাচন পদ্ধতি এবং তার প্রভাব।" },
+            { q: "রেমিট্যান্স খাতের অগ্রগতি ও সম্ভাবনা", desc: "বিদেশে কর্মরত শ্রমিকদের রেমিট্যান্স এবং তার প্রভাব।" },
+            { q: "বাংলাদেশের শিক্ষাব্যবস্থায় নতুন নীতি", desc: "শিক্ষানীতিতে পরিবর্তন এবং আধুনিক শিক্ষা ব্যবস্থা।" },
+            { q: "প্যালেস্টাইন ইসরাইল নতুন সংঘাত", desc: "মধ্যপ্রাচ্যের বর্তমান উত্তেজনা এবং এর রাজনৈতিক প্রভাব।" },
+            { q: "বিশ্ব আবহাওয়া পরিবর্তন ও এর প্রভাব", desc: "বিশ্বব্যাপী জলবায়ু পরিবর্তনের প্রভাব এবং করণীয়।" },
+            { q: "আন্তর্জাতিক অর্থনৈতিক সংকট ও পুনরুদ্ধার", desc: "বিশ্বের বর্তমান অর্থনৈতিক সংকট এবং পুনরুদ্ধারের উদ্যোগ।" },
+            { q: "Renewable Energy Innovation and Implementation", desc: "Global strategies for renewable energy adoption and technological innovations." },
+            { q: "Artificial Intelligence Ethics and Regulation 2026", desc: "Discussion around AI ethics, privacy concerns, and global regulation strategies." },
+            { q: "Impact of Remote Work on Global Economy", desc: "Analyzing how remote work affects industries and global economic trends." },
+            { q: "বাংলাদেশের কৃষি আধুনিকায়ন ও খাদ্য নিরাপত্তা", desc: "কৃষিতে প্রযুক্তির ব্যবহার ও খাদ্য উৎপাদন বৃদ্ধি।" },
+            { q: "ডিজিটাল বাংলাদেশ বাস্তবায়নের অগ্রগতি", desc: "ডিজিটাল সেবা ও সরকারি প্ল্যাটফর্মের উন্নয়ন।" },
+            { q: "Climate Change Impact on Bangladesh 2026", desc: "How climate change is affecting Bangladesh's coastal regions." },
+            { q: "Space Exploration Missions 2026", desc: "Latest space missions from NASA, SpaceX, and ISRO." },
+            { q: "Global Inflation Trends and Solutions", desc: "Worldwide inflation and central bank strategies." },
+            { q: "ইসলামিক ফিন্যান্স ও ব্যাংকিং ব্যবস্থা", desc: "ইসলামি শরিয়াহ অনুযায়ী ব্যাংকিং ও অর্থনীতি।" },
+            { q: "বাংলাদেশের স্বাস্থ্য খাতের চ্যালেঞ্জ", desc: "স্বাস্থ্যসেবার বর্তমান অবস্থা ও উন্নয়নের পথ।" },
+            { q: "Blockchain Technology in 2026", desc: "The future of blockchain beyond cryptocurrency." },
+            { q: "বাংলাদেশে নারীর ক্ষমতায়ন", desc: "নারীর অধিকার ও সামাজিক অগ্রগতি।" },
+            { q: "Electric Vehicles Global Market 2026", desc: "EV industry growth and infrastructure development." },
+            { q: "বাংলাদেশের সুন্দরবন সংরক্ষণ", desc: "সুন্দরবনের বাস্তুতন্ত্র ও সংরক্ষণ প্রচেষ্টা।" },
+            { q: "Quantum Computing Breakthroughs 2026", desc: "Latest developments in quantum computing." },
+            { q: "বাংলাদেশের ক্রীড়া খাতের উন্নয়ন", desc: "ক্রিকেট, ফুটবল সহ ক্রীড়ায় অগ্রগতি।" },
+            { q: "Cybersecurity Threats in 2026", desc: "Emerging cybersecurity challenges worldwide." },
+            { q: "বাংলাদেশের বিদ্যুৎ ও জ্বালানি সংকট", desc: "শক্তি উৎপাদন ও সরবরাহ পরিস্থিতি।" },
+            { q: "Future of Web Development 2026", desc: "Trends shaping modern web development." },
+            { q: "বাংলাদেশে বিনিয়োগের সম্ভাবনা", desc: "বাংলাদেশে বিদেশি ও স্থানীয় বিনিয়োগের সুযোগ।" },
+            { q: "Mental Health Awareness Globally", desc: "Global mental health trends and support systems." },
+            { q: "বাংলাদেশের পরিবহন ব্যবস্থার আধুনিকায়ন", desc: "সড়ক, রেল ও নৌপথের উন্নয়ন।" },
+            { q: "Space Tourism Future", desc: "Commercial space travel and its prospects." }
+        ];
+
+        function getDailyTrending() {
+            const today = new Date();
+            const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+            const shuffled = [...ALL_TRENDING_TOPICS];
+            let randomState = seed;
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                randomState = (randomState * 9301 + 49297) % 233280;
+                const j = Math.floor((randomState / 233280) * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled.slice(0, 10);
+        }
+
+        function renderTrending() {
+            const listEl = document.getElementById('trendingList');
+            const topics = getDailyTrending();
+            const baseUrl = 'https://bengeltigerwd.github.io/Bengal-Exploration/index.html#gsc.tab=0&gsc.q=';
+
+            listEl.innerHTML = '';
+            topics.forEach((t, i) => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                const url = baseUrl + encodeURIComponent(t.q);
+                div.innerHTML = `<strong>${i + 1}.</strong> <a href="${url}">${t.q}</a><p>${t.desc}</p>`;
+                listEl.appendChild(div);
+            });
+
+            const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const now = new Date();
+            document.getElementById('trendDate').textContent =
+                `${monthNames[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+        }
+
+        renderTrending();
+        setInterval(renderTrending, 60 * 60 * 1000);
+
+        // ============================================
+        // TOAST
+        // ============================================
+        function showToast(message, type = '') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show' + (type ? ' ' + type : '');
+            setTimeout(() => { toast.className = 'toast' + (type ? ' ' + type : ''); }, 4000);
+        }
+
+        // ============================================
+        // PWA INSTALL - বাটন সবসময় দেখা যাবে
+        // ============================================
+        let deferredPrompt = null;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            console.log('✅ Install prompt ready');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            console.log('✅ App installed');
+            deferredPrompt = null;
+            showToast('✅ App installed successfully!', 'success');
+        });
+
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+                             window.navigator.standalone === true;
+
+        function promptInstall() {
+            if (isStandalone) {
+                showToast('✅ App is already installed!', 'success');
+                return;
+            }
+            if (deferredPrompt) {
+                // সরাসরি নেটিভ ইনস্টল ডায়ালগ
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((result) => {
+                    if (result.outcome === 'accepted') {
+                        showToast('✅ Installing...', 'success');
+                    } else {
+                        showToast('❌ Install cancelled');
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                // Fallback guide
+                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+                if (isIOS) {
+                    showToast('📱 Safari: Share → Add to Home Screen', '');
+                } else {
+                    showToast('💻 Browser menu (⋮) → Install app', '');
+                }
+            }
+        }
+
+        // Service Worker রেজিস্ট্রেশন
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(() => console.log('✅ Service Worker registered'))
+                    .catch(err => console.log('ℹ️ SW not found:', err.message));
+            });
+        }
+    </script>
+</body>
+</html>
