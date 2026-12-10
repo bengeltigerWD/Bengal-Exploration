@@ -45,7 +45,6 @@
             overflow-y: auto;
         }
 
-        /* Top bar - Install button always visible */
         .top-bar {
             width: 100%;
             display: flex;
@@ -86,9 +85,7 @@
             text-align: center;
         }
 
-        .gcse-search {
-            width: 100%;
-        }
+        .gcse-search { width: 100%; }
 
         .large-logo {
             margin: 20px 0;
@@ -97,7 +94,6 @@
             height: auto;
         }
 
-        /* Feedback */
         .feedback {
             margin: 10px 0;
             padding: 10px 15px;
@@ -115,11 +111,8 @@
             font-weight: bold;
         }
 
-        .feedback a:hover {
-            text-decoration: underline;
-        }
+        .feedback a:hover { text-decoration: underline; }
 
-        /* Trending */
         .trending {
             margin-top: 20px;
             font-size: 1rem;
@@ -168,16 +161,9 @@
             font-weight: bold;
         }
 
-        .trending .item p {
-            color: #aaa;
-            margin: 2px 0;
-        }
+        .trending .item p { color: #aaa; margin: 2px 0; }
+        .trending a:hover { text-decoration: underline; }
 
-        .trending a:hover {
-            text-decoration: underline;
-        }
-
-        /* Footer */
         footer {
             width: 100%;
             background-color: #333;
@@ -202,13 +188,8 @@
             border-bottom: 1px dashed rgba(255, 64, 129, 0.4);
         }
 
-        footer .footer-info a:hover {
-            border-bottom-color: #ff4081;
-        }
-
-        footer .footer-info strong {
-            color: #fff;
-        }
+        footer .footer-info a:hover { border-bottom-color: #ff4081; }
+        footer .footer-info strong { color: #fff; }
 
         .footer-links {
             display: flex;
@@ -218,7 +199,6 @@
             flex-wrap: wrap;
         }
 
-        /* CSE autocomplete fix */
         .gsc-completion-container {
             background-color: #ffffff !important;
             color: #000000 !important;
@@ -231,7 +211,6 @@
             color: #ffffff !important;
         }
 
-        /* Toast */
         .toast {
             position: fixed;
             top: 20px;
@@ -251,12 +230,10 @@
         }
         .toast.show { transform: translateX(-50%) translateY(0); }
         .toast.success { background: rgba(0, 200, 100, 0.95); }
+        .toast.info { background: rgba(0, 150, 254, 0.95); }
 
         @media (max-width: 600px) {
-            .btn {
-                font-size: 0.78rem;
-                padding: 6px 10px;
-            }
+            .btn { font-size: 0.78rem; padding: 6px 10px; }
             .large-logo { width: 100%; }
             .trending { font-size: 0.9rem; }
             .footer-links { flex-direction: row; gap: 8px; }
@@ -267,7 +244,7 @@
 </head>
 <body>
 
-    <!-- Top bar with ALWAYS VISIBLE install button -->
+    <!-- Top bar with install button -->
     <div class="top-bar">
         <button class="btn" id="installBtn" onclick="promptInstall()">⬇ Install App</button>
     </div>
@@ -320,9 +297,36 @@
     <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
     <noscript><div class="statcounter"><a title="Web Analytics Made Easy" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13043713/0/0c6d8061/1/" alt="Web Analytics" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
 
+    <!-- ============================================
+         PWA INSTALL SCRIPT (আগে থেকেই রেডি)
+         ============================================ -->
+    <script>
+        // ⚡ beforeinstallprompt ইভেন্ট আগে থেকেই ক্যাপচার
+        // এটি সবার আগে চালু করতে হবে যাতে ইভেন্ট মিস না হয়
+        window.deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function(e) {
+            e.preventDefault();
+            window.deferredPrompt = e;
+            console.log('✅ beforeinstallprompt captured');
+        });
+
+        // Service Worker আগে রেজিস্টার (দ্রুত ক্যাশ ও ইনস্টলের জন্য)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('sw.js')
+                    .then(function(reg) {
+                        console.log('✅ Service Worker registered:', reg.scope);
+                    })
+                    .catch(function(err) {
+                        console.log('ℹ️ SW not found:', err.message);
+                    });
+            });
+        }
+    </script>
+
     <script>
         // ============================================
-        // DAILY ROTATING TRENDING TOPICS
+        // DAILY TRENDING TOPICS
         // ============================================
         const ALL_TRENDING_TOPICS = [
             { q: "বাংলাদেশের অর্থনৈতিক উন্নয়নের চ্যালেঞ্জ এবং সম্ভাবনা", desc: "বাংলাদেশের বর্তমান অর্থনৈতিক অবস্থা ও তার উন্নয়নের সম্ভাবনা।" },
@@ -353,7 +357,7 @@
             { q: "Future of Web Development 2026", desc: "Trends shaping modern web development." },
             { q: "বাংলাদেশে বিনিয়োগের সম্ভাবনা", desc: "বাংলাদেশে বিদেশি ও স্থানীয় বিনিয়োগের সুযোগ।" },
             { q: "Mental Health Awareness Globally", desc: "Global mental health trends and support systems." },
-            { q: "বাংলাদেশের পরিবহন ব্যবস্থার আধুনিকায়ন", desc: "সড়ক, রেল ও নৌপথের উন্নয়ন।" },
+            { q: "বাংলাদেশের পরিবহন ব্যবস্থার আধুনিকীকরণ", desc: "সড়ক, রেল ও নৌপথের উন্নয়ন।" },
             { q: "Space Tourism Future", desc: "Commercial space travel and its prospects." }
         ];
 
@@ -404,19 +408,11 @@
         }
 
         // ============================================
-        // PWA INSTALL - বাটন সবসময় দেখা যাবে
+        // PWA INSTALL - সরাসরি নেটিভ ডায়ালগ
         // ============================================
-        let deferredPrompt = null;
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            console.log('✅ Install prompt ready');
-        });
-
-        window.addEventListener('appinstalled', () => {
+        window.addEventListener('appinstalled', function() {
             console.log('✅ App installed');
-            deferredPrompt = null;
+            window.deferredPrompt = null;
             showToast('✅ App installed successfully!', 'success');
         });
 
@@ -428,36 +424,47 @@
                 showToast('✅ App is already installed!', 'success');
                 return;
             }
-            if (deferredPrompt) {
-                // সরাসরি নেটিভ ইনস্টল ডায়ালগ
-                deferredPrompt.prompt();
-                deferredPrompt.userChoice.then((result) => {
+
+            // ⚡ সরাসরি নেটিভ ইনস্টল ডায়ালগ
+            if (window.deferredPrompt) {
+                window.deferredPrompt.prompt();
+                window.deferredPrompt.userChoice.then(function(result) {
                     if (result.outcome === 'accepted') {
                         showToast('✅ Installing...', 'success');
                     } else {
                         showToast('❌ Install cancelled');
                     }
-                    deferredPrompt = null;
+                    window.deferredPrompt = null;
+                }).catch(function(err) {
+                    console.log('Install error:', err);
                 });
             } else {
-                // Fallback guide
-                const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-                if (isIOS) {
-                    showToast('📱 Safari: Share → Add to Home Screen', '');
-                } else {
-                    showToast('💻 Browser menu (⋮) → Install app', '');
-                }
+                // Fallback: ২ সেকেন্ড অপেক্ষা করে আবার চেষ্টা
+                showToast('⏳ Loading install...', 'info');
+                setTimeout(function() {
+                    if (window.deferredPrompt) {
+                        window.deferredPrompt.prompt();
+                        window.deferredPrompt.userChoice.then(function(result) {
+                            if (result.outcome === 'accepted') {
+                                showToast('✅ Installing...', 'success');
+                            }
+                            window.deferredPrompt = null;
+                        });
+                    } else {
+                        // এখনো না এলে গাইড
+                        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+                        const isAndroid = /Android/.test(navigator.userAgent);
+                        if (isIOS) {
+                            showToast('📱 Safari: Share → Add to Home Screen', 'info');
+                        } else if (isAndroid) {
+                            showToast('📱 Chrome: Menu (⋮) → Install app', 'info');
+                        } else {
+                            showToast('💻 Browser: Install icon in address bar', 'info');
+                        }
+                    }
+                }, 2000);
             }
-        }
-
-        // Service Worker রেজিস্ট্রেশন
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
-                    .then(() => console.log('✅ Service Worker registered'))
-                    .catch(err => console.log('ℹ️ SW not found:', err.message));
-            });
         }
     </script>
 </body>
-</html>
+    </html>
